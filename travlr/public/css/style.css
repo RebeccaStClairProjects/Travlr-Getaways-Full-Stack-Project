@@ -543,3 +543,10 @@ hr {
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
 }
+
+/* Maintain consistent sizing for travel destination images */
+#sites li img {
+    width: 400px;
+    max-width: 50%;
+    height: auto;
+}
