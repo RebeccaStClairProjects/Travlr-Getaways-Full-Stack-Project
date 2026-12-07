@@ -4,14 +4,17 @@ const router = express.Router();
 // Import the trip controller
 const tripsController = require('../controllers/trips');
 
-// Define the route for retrieving all trips
+// Retrieve all trips or create a new trip
 router
     .route('/trips')
-    .get(tripsController.tripsList);
+    .get(tripsController.tripsList)
+    .post(tripsController.tripsAddTrip);
 
-// Define the route for retrieving a specific trip
+// Retrieve, update, or delete a specific trip
 router
     .route('/trips/:tripCode')
-    .get(tripsController.tripsFindByCode);
+    .get(tripsController.tripsFindByCode)
+    .put(tripsController.tripsUpdateTrip)
+    .delete(tripsController.tripsDeleteTrip);
 
 module.exports = router;

@@ -1,0 +1,128 @@
+<div class="col-md-6 mx-auto mt-4 mb-4">
+    <h2 class="text-center mb-4">Add Trip</h2>
+
+    <form *ngIf="addForm"
+          [formGroup]="addForm"
+          (ngSubmit)="onSubmit()">
+
+        <!-- Trip Code -->
+        <div class="mb-3">
+            <label for="code" class="form-label">Trip Code:</label>
+            <input id="code" type="text"
+                   formControlName="code"
+                   placeholder="Enter trip code"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['code'].invalid">
+            <div class="invalid-feedback">
+                Trip code is required.
+            </div>
+        </div>
+
+        <!-- Trip Name -->
+        <div class="mb-3">
+            <label for="name" class="form-label">Name:</label>
+            <input id="name" type="text"
+                   formControlName="name"
+                   placeholder="Enter trip name"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['name'].invalid">
+            <div class="invalid-feedback">
+                Trip name is required.
+            </div>
+        </div>
+
+        <!-- Trip Length -->
+        <div class="mb-3">
+            <label for="length" class="form-label">Length:</label>
+            <input id="length" type="text"
+                   formControlName="length"
+                   placeholder="4 nights / 5 days"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['length'].invalid">
+            <div class="invalid-feedback">
+                Trip length is required.
+            </div>
+        </div>
+
+        <!-- Start Date -->
+        <div class="mb-3">
+            <label for="start" class="form-label">Start Date:</label>
+            <input id="start" type="date"
+                   formControlName="start"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['start'].invalid">
+            <div class="invalid-feedback">
+                Start date is required.
+            </div>
+        </div>
+
+        <!-- Resort -->
+        <div class="mb-3">
+            <label for="resort" class="form-label">Resort:</label>
+            <input id="resort" type="text"
+                   formControlName="resort"
+                   placeholder="Enter resort name"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['resort'].invalid">
+            <div class="invalid-feedback">
+                Resort name is required.
+            </div>
+        </div>
+
+        <!-- Price Per Person -->
+        <div class="mb-3">
+            <label for="perPerson" class="form-label">
+                Price Per Person:
+            </label>
+            <input id="perPerson" type="text"
+                   formControlName="perPerson"
+                   placeholder="799.00"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['perPerson'].invalid">
+            <div class="invalid-feedback">
+                Price per person is required.
+            </div>
+        </div>
+
+        <!-- Image Filename -->
+        <div class="mb-3">
+            <label for="image" class="form-label">Image Name:</label>
+            <input id="image" type="text"
+                   formControlName="image"
+                   placeholder="reef1.jpg"
+                   class="form-control"
+                   [class.is-invalid]="submitted && f['image'].invalid">
+            <div class="invalid-feedback">
+                Image name is required.
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label for="description" class="form-label">
+                Description:
+            </label>
+            <textarea id="description"
+                      formControlName="description"
+                      placeholder="Enter trip description"
+                      rows="5"
+                      class="form-control"
+                      [class.is-invalid]="submitted && f['description'].invalid">
+            </textarea>
+            <div class="invalid-feedback">
+                Description is required.
+            </div>
+        </div>
+
+        <!-- API Error Message -->
+        <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+            Save Trip
+        </button>
+
+    </form>
+</div>
