@@ -1,8 +1,24 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import {
+    Component,
+    OnInit,
+    Input,
+    Output,
+    EventEmitter,
+    inject
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+
 import { Trip } from '../models/trip';
-import { TripDataService } from '../services/trip-data.service';
+
+import {
+    TripDataService
+} from '../services/trip-data.service';
+
+import {
+    AuthenticationService
+} from '../services/authentication.service';
 
 @Component({
     selector: 'app-trip-card',
@@ -14,18 +30,22 @@ import { TripDataService } from '../services/trip-data.service';
 export class TripCardComponent implements OnInit {
 
     @Input() trip!: Trip;
+
     @Output() tripDeleted = new EventEmitter<string>();
+
+    public authService = inject(AuthenticationService);
 
     constructor(
         private router: Router,
         private tripDataService: TripDataService
     ) { }
 
-    ngOnInit(): void {
-    }
+    ngOnInit(): void { }
 
     public editTrip(trip: Trip): void {
+
         localStorage.setItem('tripCode', trip.code);
+
         this.router.navigate(['edit-trip']);
     }
 
@@ -41,10 +61,11 @@ export class TripCardComponent implements OnInit {
 
         this.tripDataService.deleteTrip(trip.code)
             .subscribe({
-                next: (response) => {
-                    console.log(response);
+
+                next: () => {
                     this.tripDeleted.emit(trip.code);
                 },
+
                 error: (error) => {
                     console.error(error);
                     alert('Unable to delete trip.');

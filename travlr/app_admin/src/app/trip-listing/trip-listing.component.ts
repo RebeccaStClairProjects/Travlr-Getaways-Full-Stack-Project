@@ -1,4 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import {
+    AuthenticationService
+} from '../services/authentication.service';
+
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card.component';
@@ -21,6 +25,8 @@ export class TripListingComponent implements OnInit {
         private tripDataService: TripDataService,
         private router: Router
     ) { }
+
+    public authService = inject(AuthenticationService);
 
     private getTrips(): void {
         this.tripDataService.getTrips().subscribe({

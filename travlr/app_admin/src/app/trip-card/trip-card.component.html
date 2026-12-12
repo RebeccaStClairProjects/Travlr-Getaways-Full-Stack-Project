@@ -24,7 +24,8 @@
     </div>
 
     <!-- Edit Trip Button -->
-    <div class="card-footer d-flex gap-2">
+    <div class="card-footer d-flex gap-2"
+     *ngIf="authService.isLoggedIn()">
     <button class="btn btn-primary"
             (click)="editTrip(trip)">
         Edit Trip
