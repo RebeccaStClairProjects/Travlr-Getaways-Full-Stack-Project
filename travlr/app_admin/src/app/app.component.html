@@ -1,9 +1,29 @@
-<nav class="navbar bg-light">
+<nav class="navbar navbar-light bg-light">
+
     <div class="container-fluid">
+
         <a class="navbar-brand" routerLink="/">
-            {{ title }}
+            Travlr Getaways Admin
         </a>
+
+        <div class="ms-auto">
+
+            <a *ngIf="!authService.isLoggedIn()"
+               class="btn btn-outline-primary"
+               routerLink="/login">
+                Login
+            </a>
+
+            <button *ngIf="authService.isLoggedIn()"
+                    class="btn btn-outline-secondary"
+                    (click)="logout()">
+                Logout
+            </button>
+
+        </div>
+
     </div>
+
 </nav>
 
 <div class="container">
