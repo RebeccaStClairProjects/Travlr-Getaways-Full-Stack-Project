@@ -27,18 +27,24 @@ const travel = async (req, res) => {
             return res.status(500).send('Invalid trip data received');
         }
 
+        // Display a message when no trips are available
         if (trips.length === 0) {
-            return res.status(404).send('No trips available');
+            return res.render('travel', {
+                title: 'Travlr Getaways',
+                trips: [],
+                message: 'No trips are currently available. Please check back later.'
+            });
         }
 
         // Render the travel page using the retrieved trips
-        res.render('travel', {
+        return res.render('travel', {
             title: 'Travlr Getaways',
             trips
         });
 
     } catch (err) {
-        res.status(500).send(err.message);
+        console.error(err);
+        return res.status(500).send('Unable to retrieve trip information.');
     }
 };
 

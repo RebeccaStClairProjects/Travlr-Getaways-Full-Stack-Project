@@ -16,6 +16,9 @@
 						<div class="body">
 							<h1>Travel</h1>
 							<ul id="sites">
+								{{#if message}}
+									<p>{{message}}</p>
+								{{/if}}
 								{{#each trips}}
 									<li>
 										<a href="/api/trips/{{this.code}}">
