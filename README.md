@@ -215,3 +215,44 @@ This application is intended for local educational use and is not considered pro
 Git and GitHub were used throughout development to maintain version history and separate module-specific changes.
 
 Individual development branches were created for Modules One through Seven. Completed changes were integrated into the main branch. Final project improvements were developed using a separate final-project branch.
+
+
+---
+
+## Module Eight: Portfolio Reflection
+
+### Architecture
+
+Throughout this course, I gained experience developing both the frontend and backend components of a full stack web application using the MEAN stack. The customer-facing portion of Travlr Getaways uses Express and Handlebars to generate HTML pages on the server, while JavaScript provides application logic and dynamic functionality.
+
+In contrast, the administrative interface uses an Angular single-page application (SPA), which allows administrators to manage travel packages without requiring the entire page to reload after each interaction. Although the two interfaces use different frontend approaches, they communicate with the same RESTful API.
+
+MongoDB was selected because its document-based structure provides flexibility when storing and managing travel package information. Its BSON document format also integrates naturally with the JavaScript-based technologies used throughout the MEAN stack. Mongoose provides additional structure through schemas and models.
+
+### Functionality
+
+JavaScript is a programming language used to implement application logic, while JSON is a standardized, text-based format for storing and exchanging structured data. JSON connects the frontend and backend by allowing information to be exchanged through API requests and responses.
+
+One example of refactoring during this project was converting static HTML pages into reusable Handlebars templates and partials. This eliminated unnecessary duplication and allowed travel package information to be displayed dynamically. Another example was implementing reusable Angular components for displaying and managing travel packages.
+
+Reusable UI components improve consistency, reduce code duplication, simplify maintenance, and make future updates easier to implement. Instead of correcting the same problem in several locations, a developer can update a shared component and have those improvements reflected wherever it is used.
+
+### Testing
+
+API endpoints provide specific locations through which the frontend communicates with the backend. HTTP methods such as GET, POST, PUT, and DELETE determine whether information is being retrieved, created, updated, or removed.
+
+Throughout this project, I used Postman, browser-based testing, and direct interaction with the Angular application to verify functionality. This included testing successful and unsuccessful requests, invalid trip codes, form validation, database modifications, and communication between the customer-facing and administrative applications.
+
+Adding security introduced additional testing requirements. I implemented salted password hashing, JWT authentication, protected API endpoints, and administrative route protection. Testing involved verifying that authenticated users could perform permitted operations while unauthorized requests were rejected.
+
+I also conducted a dependency security review that reduced the number of reported vulnerabilities from 13 to four. This experience reinforced the importance of evaluating not only the code I write but also the third-party dependencies that my application relies on. A functioning application is not necessarily a secure application, and security requires ongoing attention throughout development and maintenance.
+
+### Reflection
+
+This course has helped me develop a better understanding of how the individual components of a full stack application work together. I gained practical experience with the MEAN stack, RESTful APIs, database integration, frontend frameworks, authentication, security testing, and version control.
+
+As a computer science student concentrating in software engineering, my professional interests include robotics, engineering, and developing innovative applications that solve real-world problems. Even when working with physical systems, the ability to develop web-based interfaces, manage data, and establish secure communication between application components will be valuable.
+
+This course has expanded my technical skill set and strengthened my ability to develop complete applications rather than focusing exclusively on individual components. It has also reinforced the importance of iterative development, reusable code, documentation, and comprehensive testing.
+
+These skills will help me become a more versatile and marketable software developer while providing a foundation for future projects that combine software and hardware.
